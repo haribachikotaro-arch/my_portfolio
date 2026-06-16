@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>TABLE TETRIS</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <h1>* TABLE TETRIS *</h1>
+<!-- ホーム画面 -->
+    <div id="homeScreen" class="screen active">
+        <div class="home-menu">
+            <button class="btn-large" id="mode1pBtn">1P モード (ソロ)</button>
+            <button class="btn-large" id="mode2pBtn">2P モード (対戦)</button>
+        </div>
+    </div>
+<!-- ゲーム画面 -->
+    <div id="gameScreen" class="screen">
+        <!-- ゲームで使用する管理ボタン -->
+        <div class="control-panel">
+            <button class="btn" id="pauseBtn">一時停止</button>
+            <button class="btn" id="restartBtn">リスタート</button>
+            <button class="btn" id="quitBtn">ゲーム終了</button>
+        </div>
+        <!-- テトリスプレイ画面 -->
+        <div class="game-container">
+            
+ <!--速度の設定完了後、ゲームが実際に始まる前に「START」を押すための準備用オーバーレイ  -->
+            <div id="matchStartOverlay" class="match-start-overlay hidden">
+                <h3>MATCH READY</h3>
+                <button class="btn-game-start" id="matchStartBtn">START</button>
+            </div>
+
+            <!--画面の左側に配置されるプレイヤー1のエリア-->
+            <div class="player-pane" id="p1Pane">
+                <h2 id="p1Title">Player 1</h2>
+                
+                <!--P1の準備画面-->
+                <div id="p1Overlay" class="ready-overlay">
+                    <h3>P1 READY?</h3>
+                    <label for="p1Speed">スピード難易度</label>
+                    <select id="p1Speed">
+                        <option value="1000">イージー (遅い)</option>
+                        <option value="600" selected>ノーマル</option>
+                        <option value="250">ハード (速い)</option>
+                    </select>
+                    <button class="btn btn-ready" id="p1ReadyBtn">準備完了</button>
+                </div>
+
+<!--ゲームが終わったときに「WIN」や「GAME OVER」といった帯を表示させる-->
+                <div id="p1ResultRibbon" class="result-ribbon hidden"></div>
+<!--ブロックが落ちてくる縦横のマス目を表現する場所-->
+                <table id="stageP1" class="stage-table"></table>
+<!--操作方法の表示-->
+                <div class="player-controls-text" id="p1Info">
+                    <span id="p1ControlsText"></span>
+                </div>
+            </div>
+<!--ゲームオーバー、または対戦が決着した瞬間に、画面の真ん中に最前面で飛び出してくるメニュー画面-->
+            <div id="endChoiceOverlay" class="end-choice-overlay hidden">
+                <button class="btn btn-choice btn-retry" id="finalRetryBtn">リトライ</button>
+                <button class="btn btn-choice btn-end" id="finalEndBtn">終了 (ホーム)</button>
+            </div>
+<!--試合が始まってからの経過時間-->
+            <div id="sharedTimer" class="game-timer hidden">00:00</div>
+
+
+        <!--P2のエリア-->
+            <div class="player-pane" id="p2Pane">
+                <h2>Player 2 (Right)</h2>
+        <!--P2の準備画面-->
+                <div id="p2Overlay" class="ready-overlay">
+                    <h3>P2 READY?</h3>
+                    <!--P2の難易度設定-->
+                    <label for="p2Speed">スピード難易度</label>
+                    <select id="p2Speed">
+                        <option value="1000">イージー (遅い)</option>
+                        <option value="600" selected>ノーマル</option>
+                        <option value="250">ハード (速い)</option>
+                    </select>
+                    <button class="btn btn-ready" id="p2ReadyBtn">準備完了</button>
+                </div>
+                <!--ゲーム終了時に、プレイヤー2の画面に「WIN」や「LOSE」を表示する-->
+                <div id="p2ResultRibbon" class="result-ribbon hidden"></div>
+                <!--P2のテトリス盤面-->
+                <table id="stageP2" class="stage-table"></table>
+                <!--P2の操作説明-->
+                <div class="player-controls-text" id="p2Info">
+                    <strong>【2P 操作方法】</strong><br>
+                    移動: [←][→] / 落下: [↓]<br>
+                    回転: [↑]
+                </div>
+            </div>
+
+        </div>
+    </div>
+<script src="script.js"></script>
+
+     
+</html>

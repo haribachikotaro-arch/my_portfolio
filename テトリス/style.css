@@ -1,0 +1,313 @@
+/*画面全体*/
+         body {
+            background-color: #222;
+            color: #fff;
+            font-family: sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        h1 { margin-top: 10px; }
+        /*画面の切り替え*/
+        .screen { display: none; }
+        /* activeクラスがついた画面だけを表に出す */
+        .screen.active { display: block; }
+        /* ホーム画面のボタンの位置を下へ下げる */
+        .home-menu { margin-top: 50px; }
+        
+
+        /*ホーム画面の1P2PのUI設定*/
+        .btn-large {
+            display: block;
+            width: 250px;
+            margin: 20px auto;
+            padding: 15px;
+            font-size: 18px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;/* マウスを乗せたときに指マークにする */
+            transition: background-color 0.2s;/* マウスを乗せると濃い青色に変化 */
+        }
+        
+        #mode1pBtn { background-color: #007bff; }
+        #mode1pBtn:hover { background-color: #0056b3; }
+
+        #mode2pBtn { background-color: #dc3545; }
+        #mode2pBtn:hover { background-color: #bd2130; }
+/*管理用のUI*/
+        .control-panel {
+            margin-bottom: 15px;
+            display: flex;/* 中にあるボタンを横一列に並べる */
+            justify-content: center;
+            gap: 10px;
+        }
+/*ゲームステージを左右に並べる画面*/
+        .game-container {
+            position: relative; 
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            gap: 140px;
+            margin: 10px auto;
+            min-height: 540px; 
+            max-width: 800px;
+        }
+        /*ゲームの盤面の定義*/
+        .player-pane { 
+            position: relative;
+            text-align: center; 
+            width: 268px; 
+            margin: 0; 
+        }
+
+        .stage-table {
+            border-collapse: collapse;
+            margin: 10px auto;
+            background-color: #111;
+        }
+        .stage-table th {
+            width: 22px;
+            height: 22px;
+            box-sizing: border-box;
+            border: 1px solid #111;
+            padding: 0;
+        }
+        .stage-table th.wall {
+            background-color: #555; 
+            border: 1px solid #777;
+        }
+        .stage-table th.inactive {
+            border: 1px solid #fff;
+        }
+        .stage-table th.stone {
+            background-color: #888 !important;
+            border: 1px solid #ccc;
+        }
+
+        /* 準備画面 */
+        .ready-overlay {
+            position: absolute;
+            top: 56px; 
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 2px solid #555;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border-radius: 4px;
+        }
+        .ready-overlay h3 {
+            margin: 0 0 20px 0;
+            color: #ffc107;
+        }
+        .ready-overlay label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        
+        .ready-overlay select {
+            padding: 6px 12px;
+            font-size: 14px;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+     
+        .btn {
+            background-color: #444;
+            color: #fff;
+            border: 1px solid #666;
+            padding: 8px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            width: 100px; 
+            box-sizing: border-box; 
+        }
+        .btn:hover { background-color: #666; }
+
+        #pauseBtn { background-color: #e0a800; border-color: #d39e00; color: #111; font-weight: bold; }
+        #pauseBtn:hover { background-color: #c69500; }
+        
+        #restartBtn { background-color: #17a2b8; border-color: #138496; font-weight: bold; }
+        #restartBtn:hover { background-color: #117a8b; }
+
+        #quitBtn { background-color: #6c757d; border-color: #6c757d; }
+        #quitBtn:hover { background-color: #5a6268; }
+/*準備完了ボタン*/
+        .btn-ready {
+            background-color: #17a2b8;
+            border-color: #138496;
+            font-size: 16px;
+            font-weight: bold;  
+            padding: 10px 4px;     
+            max-width: 90px;  
+            white-space: nowrap; 
+        }
+
+        /* 中央のスタートUI */
+        .match-start-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            background-color: rgba(20, 20, 20, 0.95);
+            border: 3px solid #28a745;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.8);
+            z-index: 20;
+            text-align: center;
+        }
+        /*ゲーム開始ボタン*/
+        .btn-game-start {
+            background-color: #28a745;
+            border-color: #1e7e34;
+            font-size: 20px;
+            padding: 12px 30px;
+            font-weight: bold;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        /*対象のものを画面から隠す*/
+        .hidden { display: none !important; }
+/*操作方法の案内用テキスト*/
+        .player-controls-text {
+            margin-top: 15px;      
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+            text-align: center;    
+            width: 100%;           
+        }
+
+        /* タイマー */
+        .game-timer {
+            font-family: monospace;
+            font-weight: bold;
+            color: #ffc107;
+            background-color: #111;
+            border: 2px solid #444;
+            border-radius: 8px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 1Pモード：タイマー右端配置 */
+        .game-timer.mode-1p {
+            position: fixed;
+            right: 200px;
+            top: 300px;
+            width: 150px;           
+            padding: 15px 0;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 15;
+        }
+        .game-timer.mode-1p::before {
+            content: "TIME";
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        /* 2Pモード：中央配置 */
+        .game-timer.mode-2p {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            padding: 8px 0;
+            font-size: 20px;
+            z-index: 15; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* 結果表示 */
+        .result-ribbon {
+            position: absolute;
+            top: 55%;                   
+            left: 0;
+            width: 100%;                
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 12px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            z-index: 25;
+            text-align: center;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        /*結果に合わせてリボンの色を変える*/
+        .result-ribbon.gameover {
+            background-color: rgba(220, 53, 69, 0.9); /* 赤透明 */
+        }
+        .result-ribbon.winner {
+            background-color: rgba(40, 167, 69, 0.9);  
+            text-shadow: 0 0 10px #fff;
+        }
+        .result-ribbon.loser {
+            background-color: rgba(108, 117, 125, 0.9); 
+        }
+        .result-ribbon.draw {
+            background-color: rgba(23, 162, 184, 0.9);  
+        }
+
+       
+/* ゲームオーバー後の選択肢UI */
+.end-choice-overlay {
+    position: absolute;
+    /* ゲーム画面の上端から少し下に配置（リボンと重ならない位置へ） */
+    top: 50px; 
+    left: 0;
+    right: 0;
+    bottom: auto; /* bottomをautoにすることで、高さが固定されず上寄せしやすくなります */
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* 上寄せに変更 */
+    align-items: center;
+    gap: 20px;
+    z-index: 30; /* リボン(25)より手前に配置 */
+    padding: 20px;
+    border-radius: 4px;
+    /* 必要に応じて高さを指定してもOKです */
+    min-height: 150px; 
+}
+/*ゲーム終了後に表示される「リトライ」「終了」*/
+        .btn-choice {
+            font-size: 18px;
+            padding: 12px 24px;
+            width: 180px;
+        }
+        /*リトライ用*/
+        .btn-retry { background-color: #28a745; border-color: #1e7e34; }
+        .btn-retry:hover { background-color: #218838; }
+       
+       /*終了してホーム画面に戻る*/
+        .btn-end { background-color: #6c757d; border-color: #6c757d; }
+        .btn-end:hover { background-color: #5a6268; }
